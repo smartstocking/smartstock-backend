@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS products (
   supplier    TEXT,
   emoji       TEXT,
   color       TEXT,
+  barcode     TEXT,
   created_at  TEXT NOT NULL DEFAULT (datetime('now')),
   updated_at  TEXT NOT NULL DEFAULT (datetime('now'))
 );
