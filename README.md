@@ -1,7 +1,7 @@
- # SmartStock Pro — Backend Scaffold
+   # Stocklify — Backend Scaffold
 
 A working Node.js/Express + SQLite backend that replaces the `localStorage`/`sessionStorage`
-layer in the SmartStock Pro React prototype. Zero external DB setup: data lives in a single
+layer in the Stocklify React prototype. Zero external DB setup: data lives in a single
 SQLite file created automatically on first run.
 
 ## Stack
@@ -211,7 +211,7 @@ curl -b cookies.txt -X POST http://localhost:4000/api/billing/create-checkout-se
    - Fly.io: use a Fly Volume mounted at `/app/data`.
    - Set `JWT_SECRET`, `CORS_ORIGIN` (your real frontend origin), and the Stripe keys as
      platform env vars — never commit `.env`.
-4. **Connect the existing React prototype.** In `SmartStock-Pro.jsx`, the `Store` object's
+4. **Connect the existing React prototype.** In `Stocklify-Pro.jsx`, the `Store` object's
    methods currently read/write `localStorage`/`sessionStorage` directly. Replace each method
    with a `fetch()` call to the matching endpoint above, e.g.:
    ```js
