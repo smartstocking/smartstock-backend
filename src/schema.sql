@@ -136,3 +136,20 @@ CREATE TABLE IF NOT EXISTS employees (
   created_at  TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_employees_user ON employees(user_id);
+
+-- Frische: freshness/expiry tracking for perishable deliveries (MHD/DLC)
+CREATE TABLE IF NOT EXISTS freshness_items (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id       INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  product       TEXT NOT NULL,
+  qty           TEXT,                            -- free-form, e.g. "20 L", "5 kg"
+  storage       TEXT NOT NULL DEFAULT 'frigo',    -- ambiant | frigo | congelateur
+  expires_at    TEXT NOT NULL,                    -- MHD/DLC, YYYY-MM-DD
+  delivered_at  TEXT NOT NULL,                    -- YYYY-MM-DD
+  lot           TEXT,
+  supplier      TEXT,
+  temp          TEXT,
+  notes         TEXT,
+  created_at    TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_freshness_items_user ON freshness_items(user_id);
