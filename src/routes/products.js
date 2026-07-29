@@ -44,7 +44,7 @@ function decodeHtmlEntities(str) {
 
 const SCRAPE_MAX_BYTES = 2 * 1024 * 1024; // don't buffer more than ~2MB of HTML
 const SCRAPE_TIMEOUT_MS = 8000;
-const SCRAPE_USER_AGENT = 'SmartStockBot/1.0 (+https://smartstock-backend-q8lh.onrender.com)';
+const SCRAPE_USER_AGENT = 'SmartStockBot/1.0 (+https://smartstock-backend-zayo.onrender.com)';
 
 // Fetches `url` and returns up to SCRAPE_MAX_BYTES of decoded HTML, reading
 // the stream incrementally and cancelling once the cap is hit rather than
