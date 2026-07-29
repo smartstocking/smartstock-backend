@@ -23,6 +23,7 @@ const salesHistoryRoutes = require('./routes/salesHistory');
 const employeeRoutes = require('./routes/employees');
 const billingRoutes = require('./routes/billing');
 const frischeRoutes = require('./routes/frische');
+const copilotRoutes = require('./routes/copilot');
 
 const app = express();
 
@@ -52,6 +53,7 @@ app.use('/api/bons', requireAuth, bonRoutes);
 app.use('/api/sales-history', requireAuth, salesHistoryRoutes);
 app.use('/api/employees', requireAuth, employeeRoutes);
 app.use('/api/freshness', requireAuth, frischeRoutes);
+app.use('/api/copilot', requireAuth, copilotRoutes);
 
 app.use((req, res) => res.status(404).json({ error: 'Not found' }));
 app.use(errorHandler);
