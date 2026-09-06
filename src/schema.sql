@@ -137,6 +137,38 @@ CREATE TABLE IF NOT EXISTS employees (
 );
 CREATE INDEX IF NOT EXISTS idx_employees_user ON employees(user_id);
 
+-- Ausgaben: business expenses (rent, supplies, utilities, etc.) so Berichte can
+-- show a real net profit (revenue - cost of goods - expenses) instead of just
+-- revenue. Deliberately simple — no receipts/attachments in v1.
+CREATE TABLE IF NOT EXISTS expenses (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  label       TEXT NOT NULL,
+  category    TEXT NOT NULL DEFAULT 'Sonstiges', -- Miete | Wareneinkauf | Personal | Nebenkosten | Marketing | Sonstiges
+  amount      REAL NOT NULL DEFAULT 0,
+  date        TEXT NOT NULL,                      -- YYYY-MM-DD
+  supplier    TEXT,
+  notes       TEXT,
+  created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_expenses_user_date ON expenses(user_id, date);
+
+-- Zeiterfassung: simple employee clock-in/clock-out log. Deliberately does NOT
+-- require per-employee authentication (Stocklify has none yet) — "employee" is
+-- just the name string already used elsewhere (tasks.assignee, employees.name).
+-- One owner-scoped log; clocking in/out is done from the owner's device.
+CREATE TABLE IF NOT EXISTS time_entries (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  employee    TEXT NOT NULL,
+  clock_in    TEXT NOT NULL,                      -- ISO datetime
+  clock_out   TEXT,                                -- ISO datetime, NULL while active
+  note        TEXT,
+  created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_time_entries_user ON time_entries(user_id, clock_in);
+
 -- Frische: freshness/expiry tracking for perishable deliveries (MHD/DLC)
 CREATE TABLE IF NOT EXISTS freshness_items (
   id            INTEGER PRIMARY KEY AUTOINCREMENT,

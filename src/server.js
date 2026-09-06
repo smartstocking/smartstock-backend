@@ -21,6 +21,8 @@ const taskRoutes = require('./routes/tasks');
 const bonRoutes = require('./routes/bons');
 const salesHistoryRoutes = require('./routes/salesHistory');
 const employeeRoutes = require('./routes/employees');
+const expenseRoutes = require('./routes/expenses');
+const timeEntryRoutes = require('./routes/timeEntries');
 const billingRoutes = require('./routes/billing');
 const frischeRoutes = require('./routes/frische');
 const copilotRoutes = require('./routes/copilot');
@@ -52,6 +54,8 @@ app.use('/api/tasks', requireAuth, taskRoutes);
 app.use('/api/bons', requireAuth, bonRoutes);
 app.use('/api/sales-history', requireAuth, salesHistoryRoutes);
 app.use('/api/employees', requireAuth, employeeRoutes);
+app.use('/api/expenses', requireAuth, expenseRoutes);
+app.use('/api/time-entries', requireAuth, timeEntryRoutes);
 app.use('/api/freshness', requireAuth, frischeRoutes);
 app.use('/api/copilot', requireAuth, copilotRoutes);
 
